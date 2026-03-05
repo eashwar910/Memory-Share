@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Context Exporter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">
+      <img src="icons/icon48.png" alt="Chat Context Exporter" width="28" height="28" />
+    </div>
+    <div class="header-text">
+      <h1>Chat Context Exporter</h1>
+      <span id="platformBadge" class="platform-badge">Detecting...</span>
+    </div>
+  </div>
+
+  <!-- API Key Section -->
+  <div class="section">
+    <label for="provider" class="label">LLM Provider</label>
+    <select id="provider" class="select">
+      <option value="groq">Groq (Free)</option>
+      <option value="openai">OpenAI</option>
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="gemini">Google Gemini</option>
+    </select>
+
+    <label for="apiKey" class="label" style="margin-top: 12px;">API Key</label>
+    <div class="input-row">
+      <input
+        type="password"
+        id="apiKey"
+        placeholder="Enter your API key..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="saveBtn" class="btn btn-secondary btn-sm">Save</button>
+    </div>
+    <div class="hint" id="apiKeyHint">
+      <span id="groqHint">Free key at <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a></span>
+      <span id="openaiHint" style="display:none;">Get key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com</a></span>
+      <span id="anthropicHint" style="display:none;">Get key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></span>
+      <span id="geminiHint" style="display:none;">Get key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a></span>
+    </div>
+  </div>
+
+  <!-- Primary Action -->
+  <div class="section">
+    <button id="exportBtn" class="btn btn-primary" disabled>
+      <span id="spinner" class="spinner" hidden></span>
+      Export &amp; Summarize Chat
+    </button>
+    <button id="rawBtn" class="btn btn-outline" disabled>
+      Export Raw (no summary)
+    </button>
+  </div>
+
+  <!-- Status -->
+  <div id="status" class="status" hidden></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Supports ChatGPT &middot; Claude &middot; Perplexity &middot; Gemini
+  </div>
+
+  <!-- Scripts – no inline JS allowed by CSP -->
+  <script src="utils/groq.js"></script>
+  <script src="utils/markdown.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
